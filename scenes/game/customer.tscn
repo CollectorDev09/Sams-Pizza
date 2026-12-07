@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://34qho0jjl14w"]
 
-[ext_resource type="Texture2D" uid="uid://behiwbar2h1l8" path="res://images/game/characters/Eden.png" id="1_23hsc"]
-[ext_resource type="Texture2D" uid="uid://bya72yyly668f" path="res://images/game/characters/Jonathan.png" id="1_xnvoa"]
-[ext_resource type="Texture2D" uid="uid://btxa4nxsrh30y" path="res://images/game/characters/Macy.png" id="2_23hsc"]
-[ext_resource type="Texture2D" uid="uid://cncr4xv1mqdwh" path="res://images/game/characters/Star.png" id="3_rk0yi"]
+[ext_resource type="Texture2D" uid="uid://behiwbar2h1l8" path="res://assets/images/game/characters/Eden.png" id="1_23hsc"]
+[ext_resource type="Texture2D" uid="uid://bya72yyly668f" path="res://assets/images/game/characters/Jonathan.png" id="1_xnvoa"]
+[ext_resource type="Texture2D" uid="uid://btxa4nxsrh30y" path="res://assets/images/game/characters/Macy.png" id="2_23hsc"]
+[ext_resource type="Texture2D" uid="uid://cncr4xv1mqdwh" path="res://assets/images/game/characters/Star.png" id="3_rk0yi"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jbj1t"]
 animations = [{

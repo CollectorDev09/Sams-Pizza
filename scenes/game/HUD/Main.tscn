@@ -3,10 +3,10 @@
 [ext_resource type="StyleBox" uid="uid://dom7cclwgceme" path="res://styles/buttons/item.tres" id="1_854c0"]
 [ext_resource type="StyleBox" uid="uid://84amqjkgurww" path="res://styles/buttons/itemPressed.tres" id="2_3dpo8"]
 [ext_resource type="StyleBox" uid="uid://dowuwtmrye1m5" path="res://styles/buttons/itemHover.tres" id="3_7ftms"]
-[ext_resource type="Texture2D" uid="uid://cgshqgawvfym1" path="res://images/game/items/Cheese.png" id="4_f1j8f"]
-[ext_resource type="Texture2D" uid="uid://mfn4hjbjoa8a" path="res://images/game/items/Pepperoni.png" id="5_i7jr5"]
-[ext_resource type="Texture2D" uid="uid://ukj0n2lbjdxx" path="res://images/game/items/GoldSoda.png" id="6_k1yft"]
-[ext_resource type="Texture2D" uid="uid://2fjrhmf8eshr" path="res://images/game/OrderPaper.png" id="7_ciire"]
+[ext_resource type="Texture2D" uid="uid://cgshqgawvfym1" path="res://assets/images/game/items/Cheese.png" id="4_f1j8f"]
+[ext_resource type="Texture2D" uid="uid://mfn4hjbjoa8a" path="res://assets/images/game/items/Pepperoni.png" id="5_i7jr5"]
+[ext_resource type="Texture2D" uid="uid://ukj0n2lbjdxx" path="res://assets/images/game/items/GoldSoda.png" id="6_k1yft"]
+[ext_resource type="Texture2D" uid="uid://2fjrhmf8eshr" path="res://assets/images/game/OrderPaper.png" id="7_ciire"]
 
 [node name="MainHUD" type="CanvasLayer" unique_id=1962715683]
 layer = 0

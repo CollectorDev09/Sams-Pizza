@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dk7rfay7v41e7"]
+
+[ext_resource type="Theme" uid="uid://cfy2jpadxe8nn" path="res://assets/themes/invisible.tres" id="1_48eg2"]
+[ext_resource type="Texture2D" uid="uid://bhyid61rhmwx4" path="res://assets/images/game/paint_splatter.png" id="2_rfcdk"]
+[ext_resource type="Script" uid="uid://diqkccxo8rxrd" path="res://scripts/game/paint.gd" id="3_dfk03"]
+
+[node name="Paint" type="Button" unique_id=1422898370]
+self_modulate = Color(0, 0, 0, 1)
+offset_right = 18.0
+offset_bottom = 18.0
+theme = ExtResource("1_48eg2")
+icon = ExtResource("2_rfcdk")
+expand_icon = true
+script = ExtResource("3_dfk03")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

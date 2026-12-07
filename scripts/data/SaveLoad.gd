@@ -7,7 +7,7 @@ var SaveFileData: SaveDataResource = SaveDataResource.new()
 func _ready() -> void:
 	_load()
 
-func _save():
+func _save(): # Btw underscores before functions typically represent that they are private.
 	ResourceSaver.save(SaveFileData, save_location)
 
 func _load():
