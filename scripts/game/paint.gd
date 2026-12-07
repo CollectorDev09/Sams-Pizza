@@ -7,7 +7,6 @@ extends Button
 
 func _ready() -> void:
 	if not Engine.is_editor_hint():
-		print(SaveLoad.SaveFileData.paint_found)
 		self_modulate = color
 		if SaveLoad.SaveFileData.paint_found.has(id):
 			disabled = true
