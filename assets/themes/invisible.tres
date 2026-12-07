@@ -1,0 +1,36 @@
+[gd_resource type="Theme" format=3 uid="uid://cfy2jpadxe8nn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g7ip6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k256o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i1bvg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nxj2h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vbji6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_08ndu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dsx1n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_twh8c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lmq1x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dfa8g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sj5tn"]
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxEmpty_g7ip6")
+Button/styles/disabled_mirrored = SubResource("StyleBoxEmpty_k256o")
+Button/styles/focus = SubResource("StyleBoxEmpty_i1bvg")
+Button/styles/hover = SubResource("StyleBoxEmpty_nxj2h")
+Button/styles/hover_mirrored = SubResource("StyleBoxEmpty_vbji6")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_08ndu")
+Button/styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_dsx1n")
+Button/styles/normal = SubResource("StyleBoxEmpty_twh8c")
+Button/styles/normal_mirrored = SubResource("StyleBoxEmpty_lmq1x")
+Button/styles/pressed = SubResource("StyleBoxEmpty_dfa8g")
+Button/styles/pressed_mirrored = SubResource("StyleBoxEmpty_sj5tn")

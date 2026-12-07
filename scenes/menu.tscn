@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://ccm061yuoyhrw"]
 
-[ext_resource type="Texture2D" uid="uid://bqjjjoblcrm2i" path="res://images/game/pizzaShop/Sky_night.png" id="1_4ytvr"]
+[ext_resource type="Texture2D" uid="uid://bqjjjoblcrm2i" path="res://assets/images/game/pizzaShop/Sky_night.png" id="1_4ytvr"]
 [ext_resource type="Script" uid="uid://c3prm447ff2h3" path="res://scripts/menu/playButton.gd" id="1_yqeox"]
-[ext_resource type="Texture2D" uid="uid://cwl4pxtidm15p" path="res://images/game/pizzaShop/Place.png" id="2_g3eks"]
+[ext_resource type="Texture2D" uid="uid://cwl4pxtidm15p" path="res://assets/images/game/pizzaShop/Place.png" id="2_g3eks"]
 [ext_resource type="Script" uid="uid://byvan63mdsld0" path="res://scripts/menu/statsButton.gd" id="2_vjb58"]
-[ext_resource type="Texture2D" uid="uid://cobsq743bfav1" path="res://images/game/pizzaShop/Desk.png" id="3_v86rl"]
-[ext_resource type="Texture2D" uid="uid://cfgrcjdqlot7w" path="res://images/titlescreen/playbutton/normal.png" id="4_g3eks"]
-[ext_resource type="Texture2D" uid="uid://cta3fdp1nqa54" path="res://images/titlescreen/playbutton/press.png" id="5_13sgg"]
-[ext_resource type="Texture2D" uid="uid://cx7j283o5mo28" path="res://images/titlescreen/playbutton/hover.png" id="6_i6lef"]
+[ext_resource type="Texture2D" uid="uid://cobsq743bfav1" path="res://assets/images/game/pizzaShop/Desk.png" id="3_v86rl"]
+[ext_resource type="Texture2D" uid="uid://cfgrcjdqlot7w" path="res://assets/images/titlescreen/playbutton/normal.png" id="4_g3eks"]
+[ext_resource type="Texture2D" uid="uid://cta3fdp1nqa54" path="res://assets/images/titlescreen/playbutton/press.png" id="5_13sgg"]
+[ext_resource type="Texture2D" uid="uid://cx7j283o5mo28" path="res://assets/images/titlescreen/playbutton/hover.png" id="6_i6lef"]
+[ext_resource type="PackedScene" uid="uid://dk7rfay7v41e7" path="res://scenes/game/paint.tscn" id="9_i6lef"]
 
 [node name="Menu" type="Node2D" unique_id=1771713687]
 
@@ -74,6 +75,15 @@ theme_override_font_sizes/font_size = 52
 text = "A Day at Sam's Pizza"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Paint" parent="." unique_id=1422898370 instance=ExtResource("9_i6lef")]
+self_modulate = Color(1, 1, 1, 1)
+offset_left = 333.0
+offset_top = 214.0
+offset_right = 351.0
+offset_bottom = 232.0
+id = &"star"
+color = Color(1, 1, 1, 1)
 
 [connection signal="pressed" from="Play" to="Play" method="_on_pressed"]
 [connection signal="pressed" from="Stats" to="Stats" method="_on_pressed"]

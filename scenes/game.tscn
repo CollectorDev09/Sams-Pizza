@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://br4q2m8x4c7yh"]
 
 [ext_resource type="Script" uid="uid://hdbs3ox002nn" path="res://scripts/main.gd" id="1_264po"]
-[ext_resource type="Texture2D" uid="uid://bqjjjoblcrm2i" path="res://images/game/pizzaShop/Sky_night.png" id="2_1kice"]
-[ext_resource type="Texture2D" uid="uid://cwl4pxtidm15p" path="res://images/game/pizzaShop/Place.png" id="3_5newe"]
+[ext_resource type="Texture2D" uid="uid://bqjjjoblcrm2i" path="res://assets/images/game/pizzaShop/Sky_night.png" id="2_1kice"]
+[ext_resource type="Texture2D" uid="uid://cwl4pxtidm15p" path="res://assets/images/game/pizzaShop/Place.png" id="3_5newe"]
 [ext_resource type="PackedScene" uid="uid://34qho0jjl14w" path="res://scenes/game/customer.tscn" id="4_rysoc"]
-[ext_resource type="Texture2D" uid="uid://cobsq743bfav1" path="res://images/game/pizzaShop/Desk.png" id="7_pl11u"]
-[ext_resource type="Texture2D" uid="uid://gskilcafc1xy" path="res://images/game/ChatBubble.png" id="8_bhx41"]
-[ext_resource type="Texture2D" uid="uid://d08e7edv0nqt5" path="res://images/game/ChatItems.png" id="9_qnb83"]
+[ext_resource type="Texture2D" uid="uid://cobsq743bfav1" path="res://assets/images/game/pizzaShop/Desk.png" id="7_pl11u"]
+[ext_resource type="Texture2D" uid="uid://gskilcafc1xy" path="res://assets/images/game/ChatBubble.png" id="8_bhx41"]
+[ext_resource type="Texture2D" uid="uid://d08e7edv0nqt5" path="res://assets/images/game/ChatItems.png" id="9_qnb83"]
 [ext_resource type="Script" uid="uid://dyiukkuljwp6j" path="res://scripts/stats.gd" id="10_sww3w"]
 [ext_resource type="Script" uid="uid://n81r6qnvlf54" path="res://scripts/game/hud.gd" id="11_264po"]
 [ext_resource type="Script" uid="uid://dpgg36xgox5uj" path="res://scripts/GotoMainMenu.gd" id="11_suyxu"]
@@ -14,19 +14,20 @@
 [ext_resource type="StyleBox" uid="uid://dom7cclwgceme" path="res://styles/buttons/item.tres" id="13_qouja"]
 [ext_resource type="StyleBox" uid="uid://84amqjkgurww" path="res://styles/buttons/itemPressed.tres" id="14_wljb1"]
 [ext_resource type="StyleBox" uid="uid://dowuwtmrye1m5" path="res://styles/buttons/itemHover.tres" id="15_v2yb1"]
-[ext_resource type="Texture2D" uid="uid://cgshqgawvfym1" path="res://images/game/items/Cheese.png" id="16_js0lu"]
-[ext_resource type="Texture2D" uid="uid://bn2axu3gywwx1" path="res://images/ui/pausebutton/normal.png" id="17_e1j6l"]
-[ext_resource type="Texture2D" uid="uid://mfn4hjbjoa8a" path="res://images/game/items/Pepperoni.png" id="17_gxtfn"]
-[ext_resource type="Texture2D" uid="uid://bi1olis80ue2f" path="res://images/ui/pausebutton/press.png" id="18_pl11u"]
+[ext_resource type="Texture2D" uid="uid://cgshqgawvfym1" path="res://assets/images/game/items/Cheese.png" id="16_js0lu"]
+[ext_resource type="Texture2D" uid="uid://bn2axu3gywwx1" path="res://assets/images/ui/pausebutton/normal.png" id="17_e1j6l"]
+[ext_resource type="Texture2D" uid="uid://mfn4hjbjoa8a" path="res://assets/images/game/items/Pepperoni.png" id="17_gxtfn"]
+[ext_resource type="Texture2D" uid="uid://bi1olis80ue2f" path="res://assets/images/ui/pausebutton/press.png" id="18_pl11u"]
 [ext_resource type="Script" uid="uid://syrdmdu0x6ah" path="res://scripts/game/hud/itemsLabel.gd" id="18_ssvqc"]
-[ext_resource type="Texture2D" uid="uid://ukj0n2lbjdxx" path="res://images/game/items/GoldSoda.png" id="18_twgab"]
-[ext_resource type="Texture2D" uid="uid://2fjrhmf8eshr" path="res://images/game/OrderPaper.png" id="19_02fa5"]
-[ext_resource type="Texture2D" uid="uid://dglhkxp6c0qxl" path="res://images/ui/pausebutton/hover.png" id="19_bhx41"]
+[ext_resource type="Texture2D" uid="uid://ukj0n2lbjdxx" path="res://assets/images/game/items/GoldSoda.png" id="18_twgab"]
+[ext_resource type="Texture2D" uid="uid://2fjrhmf8eshr" path="res://assets/images/game/OrderPaper.png" id="19_02fa5"]
+[ext_resource type="Texture2D" uid="uid://dglhkxp6c0qxl" path="res://assets/images/ui/pausebutton/hover.png" id="19_bhx41"]
 [ext_resource type="AudioStream" uid="uid://clln0h12wjdjk" path="res://sounds/KeyPress.wav" id="20_1kice"]
-[ext_resource type="Texture2D" uid="uid://cuanvy0myux77" path="res://images/game/pausemenu/Paused.png" id="20_pl11u"]
+[ext_resource type="Texture2D" uid="uid://cuanvy0myux77" path="res://assets/images/game/pausemenu/Paused.png" id="20_pl11u"]
 [ext_resource type="Script" uid="uid://dnai8rymcbqmo" path="res://scripts/game/PauseButton.gd" id="20_qnb83"]
 [ext_resource type="AudioStream" uid="uid://bjc0peellky3u" path="res://sounds/KewRelease.wav" id="21_5newe"]
 [ext_resource type="Script" uid="uid://j1u7qvs1k5m1" path="res://scripts/game/GotoMenu.gd" id="21_bhx41"]
+[ext_resource type="PackedScene" uid="uid://dk7rfay7v41e7" path="res://scenes/game/paint.tscn" id="26_sww3w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5newe"]
 atlas = ExtResource("9_qnb83")
@@ -319,6 +320,25 @@ offset_right = 496.0
 offset_bottom = 368.0
 text = "Play Again"
 script = ExtResource("12_sgl2t")
+
+[node name="Paint" type="CanvasLayer" parent="." unique_id=156101961]
+layer = 2
+
+[node name="Ink" parent="Paint" unique_id=1422898370 instance=ExtResource("26_sww3w")]
+offset_left = 210.0
+offset_top = 415.0
+offset_right = 228.0
+offset_bottom = 433.0
+id = &"ink"
+
+[node name="Pepperoni" parent="Paint" unique_id=812642610 instance=ExtResource("26_sww3w")]
+self_modulate = Color(0.6745098, 0.19607843, 0.19607843, 1)
+offset_left = 429.0
+offset_top = 539.0
+offset_right = 447.0
+offset_bottom = 557.0
+id = &"Pepperoni"
+color = Color(0.6745098, 0.19607843, 0.19607843, 1)
 
 [node name="KeyPressSFX" type="AudioStreamPlayer" parent="." unique_id=1198778432]
 stream = ExtResource("20_1kice")
