@@ -34,4 +34,4 @@ func complete(points: int, totalOrders: int, _accuracy: float):
 		bigText.add_theme_color_override("font_color", Color.PALE_GOLDENROD)
 	
 	scoreText.text = "Points: %d" % points
-	accuracyText.text = "Accuracy: %.2f%%" % accuracy
+	accuracyText.text = "Accuracy: %.2f%%" % _accuracy

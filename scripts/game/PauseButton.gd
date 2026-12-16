@@ -24,10 +24,3 @@ func pressed() -> void:
 func _on_resume_pressed() -> void:
 	paused = false
 	pauseHUD.hide()
-
-
-func _down() -> void:
-	SFX.playSound(SFX.press)
-
-func _up() -> void:
-	SFX.playSound(SFX.release)

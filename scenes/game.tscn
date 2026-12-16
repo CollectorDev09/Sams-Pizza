@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://d08e7edv0nqt5" path="res://images/game/ChatItems.png" id="9_qnb83"]
 [ext_resource type="Script" uid="uid://dyiukkuljwp6j" path="res://scripts/stats.gd" id="10_sww3w"]
 [ext_resource type="Script" uid="uid://n81r6qnvlf54" path="res://scripts/game/hud.gd" id="11_264po"]
-[ext_resource type="Script" uid="uid://dpgg36xgox5uj" path="res://scripts/GotoMainMenu.gd" id="11_suyxu"]
 [ext_resource type="Script" uid="uid://cse2so7kcpbet" path="res://scripts/playAgain.gd" id="12_sgl2t"]
 [ext_resource type="StyleBox" uid="uid://dom7cclwgceme" path="res://styles/buttons/item.tres" id="13_qouja"]
 [ext_resource type="StyleBox" uid="uid://84amqjkgurww" path="res://styles/buttons/itemPressed.tres" id="14_wljb1"]
@@ -24,7 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://dglhkxp6c0qxl" path="res://images/ui/pausebutton/hover.png" id="19_bhx41"]
 [ext_resource type="Texture2D" uid="uid://cuanvy0myux77" path="res://images/game/pausemenu/Paused.png" id="20_pl11u"]
 [ext_resource type="Script" uid="uid://dnai8rymcbqmo" path="res://scripts/game/PauseButton.gd" id="20_qnb83"]
-[ext_resource type="Script" uid="uid://j1u7qvs1k5m1" path="res://scripts/game/GotoMenu.gd" id="21_bhx41"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5newe"]
 atlas = ExtResource("9_qnb83")
@@ -88,6 +86,19 @@ animations = [{
 "name": &"2",
 "speed": 5.0
 }]
+
+[sub_resource type="GDScript" id="GDScript_e1j6l"]
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+func _pressed() -> void:
+	if get_tree():
+		get_tree().change_scene_to_file(\"res://scenes/menu.tscn\")
+"
 
 [node name="Game" type="Node2D" unique_id=1615080614]
 script = ExtResource("1_264po")
@@ -247,7 +258,6 @@ offset_top = 303.0
 offset_right = 514.0
 offset_bottom = 351.0
 text = "Return to Menu"
-script = ExtResource("21_bhx41")
 
 [node name="Resume" type="Button" parent="PauseHUD" unique_id=2072298703]
 offset_left = 335.0
@@ -308,7 +318,7 @@ offset_top = 376.0
 offset_right = 496.0
 offset_bottom = 416.0
 text = "Go to Main Menu"
-script = ExtResource("11_suyxu")
+script = SubResource("GDScript_e1j6l")
 
 [node name="PlayAgainButton" type="Button" parent="StatsHUD" unique_id=904171082]
 offset_left = 336.0
@@ -318,29 +328,32 @@ offset_bottom = 368.0
 text = "Play Again"
 script = ExtResource("12_sgl2t")
 
-[connection signal="button_down" from="MainHUD/CheesePizzaButton" to="MainHUD" method="press"]
-[connection signal="button_up" from="MainHUD/CheesePizzaButton" to="MainHUD" method="release"]
+[connection signal="button_down" from="MainHUD/CheesePizzaButton" to="." method="buttonDown"]
+[connection signal="button_up" from="MainHUD/CheesePizzaButton" to="." method="buttonUp"]
 [connection signal="pressed" from="MainHUD/CheesePizzaButton" to="." method="addItem" binds= ["cheesePizza"]]
-[connection signal="button_down" from="MainHUD/PepperoniPizzaButton" to="MainHUD" method="press"]
-[connection signal="button_up" from="MainHUD/PepperoniPizzaButton" to="MainHUD" method="release"]
+[connection signal="button_down" from="MainHUD/PepperoniPizzaButton" to="." method="buttonDown"]
+[connection signal="button_up" from="MainHUD/PepperoniPizzaButton" to="." method="buttonUp"]
 [connection signal="pressed" from="MainHUD/PepperoniPizzaButton" to="." method="addItem" binds= ["pepperoniPizza"]]
-[connection signal="button_down" from="MainHUD/SodaButton" to="MainHUD" method="press"]
-[connection signal="button_up" from="MainHUD/SodaButton" to="MainHUD" method="release"]
+[connection signal="button_down" from="MainHUD/SodaButton" to="." method="buttonDown"]
+[connection signal="button_up" from="MainHUD/SodaButton" to="." method="buttonUp"]
 [connection signal="pressed" from="MainHUD/SodaButton" to="." method="addItem" binds= ["soda"]]
-[connection signal="button_down" from="MainHUD/RemoveButton" to="MainHUD" method="press"]
-[connection signal="button_up" from="MainHUD/RemoveButton" to="MainHUD" method="release"]
+[connection signal="button_down" from="MainHUD/RemoveButton" to="." method="buttonDown"]
+[connection signal="button_up" from="MainHUD/RemoveButton" to="." method="buttonUp"]
 [connection signal="pressed" from="MainHUD/RemoveButton" to="." method="removeItem"]
-[connection signal="button_down" from="MainHUD/FinishButton" to="MainHUD" method="press"]
-[connection signal="button_up" from="MainHUD/FinishButton" to="MainHUD" method="release"]
+[connection signal="button_down" from="MainHUD/FinishButton" to="." method="buttonDown"]
+[connection signal="button_up" from="MainHUD/FinishButton" to="." method="buttonUp"]
 [connection signal="pressed" from="MainHUD/FinishButton" to="." method="finish"]
-[connection signal="button_down" from="MainHUD/PauseButton" to="MainHUD/PauseButton" method="_down"]
-[connection signal="button_up" from="MainHUD/PauseButton" to="MainHUD/PauseButton" method="_up"]
+[connection signal="button_down" from="MainHUD/PauseButton" to="." method="buttonDown"]
+[connection signal="button_up" from="MainHUD/PauseButton" to="." method="buttonUp"]
 [connection signal="pressed" from="MainHUD/PauseButton" to="MainHUD/PauseButton" method="pressed"]
-[connection signal="button_down" from="PauseHUD/GoBack" to="PauseHUD/GoBack" method="buttonDown"]
-[connection signal="button_up" from="PauseHUD/GoBack" to="PauseHUD/GoBack" method="buttonUp"]
-[connection signal="pressed" from="PauseHUD/GoBack" to="PauseHUD/GoBack" method="pressed"]
-[connection signal="button_down" from="PauseHUD/Resume" to="PauseHUD/GoBack" method="buttonDown"]
-[connection signal="button_up" from="PauseHUD/Resume" to="PauseHUD/GoBack" method="buttonUp"]
+[connection signal="button_down" from="PauseHUD/GoBack" to="." method="buttonDown"]
+[connection signal="button_up" from="PauseHUD/GoBack" to="." method="gotoMenu"]
+[connection signal="button_down" from="PauseHUD/Resume" to="." method="buttonDown"]
+[connection signal="button_up" from="PauseHUD/Resume" to="." method="buttonUp"]
 [connection signal="pressed" from="PauseHUD/Resume" to="MainHUD/PauseButton" method="_on_resume_pressed"]
-[connection signal="pressed" from="StatsHUD/MainMenuButton" to="StatsHUD/MainMenuButton" method="_pressed"]
+[connection signal="button_down" from="StatsHUD/MainMenuButton" to="." method="buttonDown"]
+[connection signal="button_up" from="StatsHUD/MainMenuButton" to="." method="gotoMenu"]
+[connection signal="button_up" from="StatsHUD/MainMenuButton" to="." method="buttonUp"]
+[connection signal="button_down" from="StatsHUD/PlayAgainButton" to="." method="buttonDown"]
+[connection signal="button_up" from="StatsHUD/PlayAgainButton" to="." method="buttonUp"]
 [connection signal="pressed" from="StatsHUD/PlayAgainButton" to="StatsHUD/PlayAgainButton" method="_pressed"]
