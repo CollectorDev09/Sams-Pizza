@@ -47,4 +47,5 @@ offset_right = 216.0
 offset_bottom = 552.0
 text = "Back"
 
-[connection signal="pressed" from="BackButton" to="." method="_goBack"]
+[connection signal="button_down" from="BackButton" to="." method="buttonPress"]
+[connection signal="button_up" from="BackButton" to="." method="buttonRelease"]

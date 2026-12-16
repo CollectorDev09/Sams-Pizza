@@ -13,9 +13,14 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
-func _goBack() -> void:
+func buttonPress() -> void:
+	SFX.playSound(SFX.press)
+
+
+func buttonRelease() -> void:
+	SFX.playSound(SFX.release)
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")

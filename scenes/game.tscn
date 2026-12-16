@@ -22,10 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://ukj0n2lbjdxx" path="res://images/game/items/GoldSoda.png" id="18_twgab"]
 [ext_resource type="Texture2D" uid="uid://2fjrhmf8eshr" path="res://images/game/OrderPaper.png" id="19_02fa5"]
 [ext_resource type="Texture2D" uid="uid://dglhkxp6c0qxl" path="res://images/ui/pausebutton/hover.png" id="19_bhx41"]
-[ext_resource type="AudioStream" uid="uid://clln0h12wjdjk" path="res://sounds/KeyPress.wav" id="20_1kice"]
 [ext_resource type="Texture2D" uid="uid://cuanvy0myux77" path="res://images/game/pausemenu/Paused.png" id="20_pl11u"]
 [ext_resource type="Script" uid="uid://dnai8rymcbqmo" path="res://scripts/game/PauseButton.gd" id="20_qnb83"]
-[ext_resource type="AudioStream" uid="uid://bjc0peellky3u" path="res://sounds/KewRelease.wav" id="21_5newe"]
 [ext_resource type="Script" uid="uid://j1u7qvs1k5m1" path="res://scripts/game/GotoMenu.gd" id="21_bhx41"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5newe"]
@@ -319,12 +317,6 @@ offset_right = 496.0
 offset_bottom = 368.0
 text = "Play Again"
 script = ExtResource("12_sgl2t")
-
-[node name="KeyPressSFX" type="AudioStreamPlayer" parent="." unique_id=1198778432]
-stream = ExtResource("20_1kice")
-
-[node name="KeyReleaseSFX" type="AudioStreamPlayer" parent="." unique_id=298448334]
-stream = ExtResource("21_5newe")
 
 [connection signal="button_down" from="MainHUD/CheesePizzaButton" to="MainHUD" method="press"]
 [connection signal="button_up" from="MainHUD/CheesePizzaButton" to="MainHUD" method="release"]

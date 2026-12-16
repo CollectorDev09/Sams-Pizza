@@ -1,9 +1,5 @@
 extends CanvasLayer
 
-@onready var bigText: Label = $BigText
-@onready var accuracyText: Label = $AccuracyText
-@onready var scoreText: Label = $ScoreText
-
 @onready var accuracy:float;
 
 func getAccuracy(correct:float,total:float) -> float:
@@ -11,21 +7,26 @@ func getAccuracy(correct:float,total:float) -> float:
 	
 	return accuracy
 
-func complete(points: int, totalOrders: int, accuracy: float):
+func complete(points: int, totalOrders: int, _accuracy: float):
 	show()
+	
+	var bigText: Label = $BigText
+	var accuracyText: Label = $AccuracyText
+	var scoreText: Label = $ScoreText
+	
 	SaveLoad.SaveFileData.points = points
-	SaveLoad.SaveFileData.accArray.append(accuracy)
+	SaveLoad.SaveFileData.accArray.append(_accuracy)
 	SaveLoad.resetAccuracy()
 	SaveLoad.SaveFileData.totalOrders += totalOrders
 	SaveLoad._save()
 	
-	if accuracy <= 25:
+	if _accuracy <= 25:
 		bigText.text = "You suck!"
 		bigText.add_theme_color_override("font_color", Color.RED)
-	elif accuracy <= 70:
+	elif _accuracy <= 70:
 		bigText.text = "Could be better..."
 		bigText.add_theme_color_override("font_color", Color.CHOCOLATE)
-	elif accuracy <= 95:
+	elif _accuracy <= 95:
 		bigText.text = "Good Job!"
 		bigText.add_theme_color_override("font_color", Color.GREEN_YELLOW)
 	else:

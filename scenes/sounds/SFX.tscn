@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bmikpbwopuraq"]
+
+[ext_resource type="AudioStream" uid="uid://clln0h12wjdjk" path="res://sounds/KeyPress.wav" id="1_23ef7"]
+[ext_resource type="Script" uid="uid://clvyfxxq8y3cy" path="res://scripts/data/sounds/KeyPress.gd" id="2_sueus"]
+
+[node name="KeyPress" type="AudioStreamPlayer" unique_id=1082127373]
+stream = ExtResource("1_23ef7")
+script = ExtResource("2_sueus")

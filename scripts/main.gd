@@ -136,3 +136,9 @@ func finish() -> void:
 		newCustomer()
 	else:
 		$StatsHUD.complete(points, totalOrders, orderAccuracy)
+
+func buttonDown() -> void:
+	SFX.playSound(SFX.press)
+
+func buttonUp() -> void:
+	SFX.playSound(SFX.release)

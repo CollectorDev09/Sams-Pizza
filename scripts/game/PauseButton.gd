@@ -1,8 +1,6 @@
 extends TextureButton
 @onready var pauseHUD: CanvasLayer = $"../../PauseHUD"
 @onready var paused: bool = false
-@onready var pressSFX: AudioStreamPlayer = $"../../KeyPressSFX"
-@onready var releaseSFX: AudioStreamPlayer = $"../../KeyReleaseSFX"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,7 +8,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
@@ -29,8 +27,7 @@ func _on_resume_pressed() -> void:
 
 
 func _down() -> void:
-	pressSFX.play()
-
+	SFX.playSound(SFX.press)
 
 func _up() -> void:
-	releaseSFX.play()
+	SFX.playSound(SFX.release)

@@ -11,8 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://4w1a8emvdi57" path="res://images/titlescreen/pauseButton/press.png" id="9_mxgkd"]
 [ext_resource type="Script" uid="uid://cgn11vm1hdtqj" path="res://scripts/menu/versionText.gd" id="9_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://deqaxa8fs5lkq" path="res://images/titlescreen/pauseButton/hover.png" id="10_g6gyw"]
-[ext_resource type="AudioStream" uid="uid://clln0h12wjdjk" path="res://sounds/KeyPress.wav" id="10_mj5lg"]
-[ext_resource type="AudioStream" uid="uid://bjc0peellky3u" path="res://sounds/KewRelease.wav" id="11_ufwb2"]
 
 [node name="Menu" type="Node2D" unique_id=1771713687]
 
@@ -49,10 +47,10 @@ texture_hover = ExtResource("10_g6gyw")
 script = ExtResource("2_vjb58")
 
 [node name="Version" type="RichTextLabel" parent="." unique_id=1686205701]
-offset_left = 8.0
-offset_top = 554.0
-offset_right = 69.0
-offset_bottom = 592.0
+offset_left = 16.0
+offset_top = 546.0
+offset_right = 77.0
+offset_bottom = 584.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7058824)
 theme_override_font_sizes/normal_font_size = 28
 bbcode_enabled = true
@@ -66,12 +64,6 @@ position = Vector2(15.999999, 16)
 scale = Vector2(0.65862066, 0.6586207)
 texture = ExtResource("9_mj5lg")
 centered = false
-
-[node name="KeyPressSFX" type="AudioStreamPlayer" parent="." unique_id=845844234]
-stream = ExtResource("10_mj5lg")
-
-[node name="KeyReleaseSFX" type="AudioStreamPlayer" parent="." unique_id=1782510975]
-stream = ExtResource("11_ufwb2")
 
 [connection signal="button_down" from="Play" to="Play" method="buttonDown"]
 [connection signal="button_up" from="Play" to="Play" method="buttonUp"]

@@ -1,8 +1,6 @@
 extends CanvasLayer
 
 @onready var itemLabel: Label = $Items
-@onready var keyPress: AudioStreamPlayer = $"../KeyPressSFX"
-@onready var keyRelease: AudioStreamPlayer = $"../KeyReleaseSFX"
 
 func updateItemsText(textArray: Array[BaseItem]) -> void:
 	itemLabel.text = ""
@@ -11,7 +9,7 @@ func updateItemsText(textArray: Array[BaseItem]) -> void:
 		itemLabel.text += "%s\n" % item.itemName
 
 func press() -> void:
-	keyPress.play()
+	SFX.playSound(SFX.press)
 
 func release() -> void:
-	keyRelease.play()
+	SFX.playSound(SFX.release)
