@@ -1,29 +1,29 @@
 class_name Main extends Node2D
 
-@onready var customerSprite: AnimatedSprite2D = $BG/Customer
-@onready var chatItem: AnimatedSprite2D = $BG/ChatItem
-@onready var totalText: Label = get_node("MainHUD/TotalText")
-@onready var HUD: CanvasLayer = $MainHUD
-@onready var customersLeft: Label = $MainHUD/CustomersText
+@onready var customerSprite:AnimatedSprite2D = $BG/Customer
+@onready var chatItem:AnimatedSprite2D = $BG/ChatItem
+@onready var totalText:Label = get_node("MainHUD/TotalText")
+@onready var HUD:CanvasLayer = $MainHUD
+@onready var customersLeft:Label = $MainHUD/CustomersText
 
 var total = 0.00
 var points:int = 0
-var orderAccuracy: float
+var orderAccuracy:float
 
 # Items that will be on the menu
 var cheesePizza = BaseItem.new()
 var pepperoniPizza = BaseItem.new()
 var soda = BaseItem.new()
 
-var menu: Array[BaseItem] = [cheesePizza, pepperoniPizza, soda]
+var menu:Array[BaseItem] = [cheesePizza, pepperoniPizza, soda]
 
-var itemArray: Array[BaseItem]
+var itemArray:Array[BaseItem]
 var requestArray = [""]
 
 var random = RandomNumberGenerator.new()
 var randomNum
 
-var currentCustomer: Customer
+var currentCustomer:Customer
 
 @warning_ignore("narrowing_conversion")
 var totalCustomers:int = random.randf_range(5, 20)
@@ -35,7 +35,7 @@ func _ready() -> void:
 	Stats.getAccuracy(float(correctOrders), float(totalOrders))
 	print(cheesePizza.name)
 	SaveLoad._load()
-	points = SaveLoad.SaveFileData.points
+	points = 0
 	
 	currentCustomer = Customer.new()
 	customersLeft.text = "Customers Left: %d" % totalCustomers
@@ -102,9 +102,6 @@ func finish() -> void:
 		return
 	
 	var arraysAreSame:bool = true
-	
-	print(currentCustomer.order)
-	print(itemArray)
 	
 	for item in currentCustomer.order:
 		if !itemArray.has(item) and arraysAreSame:

@@ -13,12 +13,19 @@ func complete(points: int, totalOrders: int, _accuracy: float):
 	var bigText: Label = $BigText
 	var accuracyText: Label = $AccuracyText
 	var scoreText: Label = $ScoreText
+	var totalScoreText: Label = $TotalScoreText
 	
-	SaveLoad.SaveFileData.points = points
+	SaveLoad.SaveFileData.points += points
 	SaveLoad.SaveFileData.accArray.append(_accuracy)
 	SaveLoad.resetAccuracy()
 	SaveLoad.SaveFileData.totalOrders += totalOrders
 	SaveLoad._save()
+	
+	print("\n\n-- Stats --------")
+	print("\nPoints Earned: %d" % points)
+	print("\nTotal Points: %d\n\n" % SaveLoad.SaveFileData.points)
+	
+	print("Accuracy: %.2f%%" % _accuracy)
 	
 	if _accuracy <= 25:
 		bigText.text = "You suck!"
@@ -33,5 +40,6 @@ func complete(points: int, totalOrders: int, _accuracy: float):
 		bigText.text = "Amazing!!!"
 		bigText.add_theme_color_override("font_color", Color.PALE_GOLDENROD)
 	
-	scoreText.text = "Points: %d" % points
+	scoreText.text = "Points Earned: %d" % points
+	totalScoreText.text = "Total Points: %d" % SaveLoad.SaveFileData.points
 	accuracyText.text = "Accuracy: %.2f%%" % _accuracy
