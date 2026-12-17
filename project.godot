@@ -25,6 +25,7 @@ buses/default_bus_layout=""
 Stats="*uid://dyiukkuljwp6j"
 SaveLoad="*uid://cnpcqf7p47c0i"
 SFX="*uid://bmikpbwopuraq"
+TimeManager="*uid://4xvrspjv44xd"
 
 [display]
 

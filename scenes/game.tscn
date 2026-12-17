@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://hdbs3ox002nn" path="res://scripts/main.gd" id="1_264po"]
 [ext_resource type="Texture2D" uid="uid://bqjjjoblcrm2i" path="res://images/game/pizzaShop/Sky_night.png" id="2_1kice"]
+[ext_resource type="Script" uid="uid://cha4cqaxv72x6" path="res://scripts/game/bg.gd" id="2_e1j6l"]
 [ext_resource type="Texture2D" uid="uid://cwl4pxtidm15p" path="res://images/game/pizzaShop/Place.png" id="3_5newe"]
 [ext_resource type="PackedScene" uid="uid://34qho0jjl14w" path="res://scenes/game/customer.tscn" id="4_rysoc"]
 [ext_resource type="Texture2D" uid="uid://cobsq743bfav1" path="res://images/game/pizzaShop/Desk.png" id="7_pl11u"]
@@ -105,6 +106,7 @@ script = ExtResource("1_264po")
 
 [node name="BG" type="CanvasLayer" parent="." unique_id=1652939463]
 layer = -1
+script = ExtResource("2_e1j6l")
 
 [node name="BG" type="Sprite2D" parent="BG" unique_id=1346253311]
 texture = ExtResource("2_1kice")
@@ -275,7 +277,7 @@ offset_left = -320.0
 offset_top = -200.0
 offset_right = 1272.0
 offset_bottom = 832.0
-color = Color(0.20511726, 0.2051175, 0.20511737, 0.44313726)
+color = Color(0.20392157, 0.20392157, 0.20392157, 0.7882353)
 
 [node name="BigText" type="Label" parent="StatsHUD" unique_id=1496070779]
 anchors_preset = 5
@@ -321,18 +323,18 @@ theme_override_font_sizes/font_size = 32
 text = "Score:"
 
 [node name="MainMenuButton" type="Button" parent="StatsHUD" unique_id=797000648]
-offset_left = 336.0
-offset_top = 376.0
-offset_right = 496.0
-offset_bottom = 416.0
+offset_left = 576.0
+offset_top = 264.0
+offset_right = 768.0
+offset_bottom = 320.0
 text = "Go to Main Menu"
 script = SubResource("GDScript_e1j6l")
 
 [node name="PlayAgainButton" type="Button" parent="StatsHUD" unique_id=904171082]
-offset_left = 336.0
-offset_top = 328.0
-offset_right = 496.0
-offset_bottom = 368.0
+offset_left = 576.0
+offset_top = 192.0
+offset_right = 768.0
+offset_bottom = 248.0
 text = "Play Again"
 script = ExtResource("12_sgl2t")
 
@@ -355,7 +357,8 @@ script = ExtResource("12_sgl2t")
 [connection signal="button_up" from="MainHUD/PauseButton" to="." method="buttonUp"]
 [connection signal="pressed" from="MainHUD/PauseButton" to="MainHUD/PauseButton" method="pressed"]
 [connection signal="button_down" from="PauseHUD/GoBack" to="." method="buttonDown"]
-[connection signal="button_up" from="PauseHUD/GoBack" to="." method="gotoMenu"]
+[connection signal="button_up" from="PauseHUD/GoBack" to="." method="buttonUp"]
+[connection signal="pressed" from="PauseHUD/GoBack" to="." method="gotoMenu"]
 [connection signal="button_down" from="PauseHUD/Resume" to="." method="buttonDown"]
 [connection signal="button_up" from="PauseHUD/Resume" to="." method="buttonUp"]
 [connection signal="pressed" from="PauseHUD/Resume" to="MainHUD/PauseButton" method="_on_resume_pressed"]

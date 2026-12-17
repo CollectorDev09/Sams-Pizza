@@ -17,10 +17,12 @@ func _process(_delta: float) -> void:
 	pass
 
 
-func buttonPress() -> void:
+## Button stuff
+func buttonDown() -> void:
 	SFX.playSound(SFX.press)
 
-
-func buttonRelease() -> void:
+func buttonUp() -> void:
 	SFX.playSound(SFX.release)
-	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+
+func switchMenu(scene:String) -> void:
+	get_tree().change_scene_to_file("res://scenes/%s.tscn" % scene)

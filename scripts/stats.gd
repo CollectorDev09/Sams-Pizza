@@ -31,7 +31,7 @@ func complete(points: int, totalOrders: int, _accuracy: float):
 		bigText.text = "You suck!"
 		bigText.add_theme_color_override("font_color", Color.RED)
 	elif _accuracy <= 70:
-		bigText.text = "Could be better..."
+		bigText.text = "...Really?"
 		bigText.add_theme_color_override("font_color", Color.CHOCOLATE)
 	elif _accuracy <= 95:
 		bigText.text = "Good Job!"

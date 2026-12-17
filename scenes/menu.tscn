@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://ccm061yuoyhrw"]
 
-[ext_resource type="Texture2D" uid="uid://dm110dgycwkah" path="res://images/titlescreen/Title.png" id="1_6cdou"]
-[ext_resource type="Script" uid="uid://c3prm447ff2h3" path="res://scripts/menu/playButton.gd" id="1_yqeox"]
-[ext_resource type="Script" uid="uid://byvan63mdsld0" path="res://scripts/menu/statsButton.gd" id="2_vjb58"]
+[ext_resource type="Texture2D" uid="uid://dm110dgycwkah" path="res://images/titlescreen/Day.png" id="1_6cdou"]
+[ext_resource type="Script" uid="uid://d1llr6w8hox0i" path="res://scripts/menu/menu.gd" id="1_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://cfgrcjdqlot7w" path="res://images/titlescreen/playbutton/normal.png" id="4_g3eks"]
 [ext_resource type="Texture2D" uid="uid://cta3fdp1nqa54" path="res://images/titlescreen/playbutton/press.png" id="5_13sgg"]
 [ext_resource type="Texture2D" uid="uid://cx7j283o5mo28" path="res://images/titlescreen/playbutton/hover.png" id="6_i6lef"]
@@ -13,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://deqaxa8fs5lkq" path="res://images/titlescreen/pauseButton/hover.png" id="10_g6gyw"]
 
 [node name="Menu" type="Node2D" unique_id=1771713687]
+script = ExtResource("1_ufwb2")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=1523876080]
 texture = ExtResource("1_6cdou")
@@ -28,7 +28,6 @@ size_flags_vertical = 4
 texture_normal = ExtResource("4_g3eks")
 texture_pressed = ExtResource("5_13sgg")
 texture_hover = ExtResource("6_i6lef")
-script = ExtResource("1_yqeox")
 
 [node name="Stats" type="TextureButton" parent="." unique_id=560590597]
 anchors_preset = 2
@@ -44,7 +43,6 @@ size_flags_vertical = 4
 texture_normal = ExtResource("8_7jp70")
 texture_pressed = ExtResource("9_mxgkd")
 texture_hover = ExtResource("10_g6gyw")
-script = ExtResource("2_vjb58")
 
 [node name="Version" type="RichTextLabel" parent="." unique_id=1686205701]
 offset_left = 16.0
@@ -65,11 +63,11 @@ scale = Vector2(0.65862066, 0.6586207)
 texture = ExtResource("9_mj5lg")
 centered = false
 
-[connection signal="button_down" from="Play" to="Play" method="buttonDown"]
-[connection signal="button_up" from="Play" to="Play" method="buttonUp"]
-[connection signal="pressed" from="Play" to="Play" method="_on_pressed"]
-[connection signal="button_down" from="Stats" to="Play" method="buttonDown"]
-[connection signal="button_up" from="Stats" to="Play" method="buttonDown"]
-[connection signal="pressed" from="Stats" to="Stats" method="_on_pressed"]
+[connection signal="button_down" from="Play" to="." method="buttonDown"]
+[connection signal="button_up" from="Play" to="." method="buttonUp"]
+[connection signal="pressed" from="Play" to="." method="switchMenu" binds= ["game"]]
+[connection signal="button_down" from="Stats" to="." method="buttonDown"]
+[connection signal="button_up" from="Stats" to="." method="buttonUp"]
+[connection signal="pressed" from="Stats" to="." method="switchMenu" binds= ["stats"]]
 [connection signal="mouse_entered" from="Version" to="Version" method="_mouseEntered"]
 [connection signal="mouse_exited" from="Version" to="Version" method="_mouseExited"]

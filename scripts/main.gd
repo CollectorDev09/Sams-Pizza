@@ -135,8 +135,6 @@ func finish() -> void:
 		$StatsHUD.complete(points, totalOrders, orderAccuracy)
 
 func gotoMenu():
-	SFX.playSound(SFX.release)
-	
 	if get_tree():
 		get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
