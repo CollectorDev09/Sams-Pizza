@@ -29,6 +29,17 @@ texture_normal = ExtResource("4_g3eks")
 texture_pressed = ExtResource("5_13sgg")
 texture_hover = ExtResource("6_i6lef")
 
+[node name="Settings" type="TextureButton" parent="." unique_id=304197044]
+offset_left = 136.0
+offset_top = 309.0
+offset_right = 296.0
+offset_bottom = 389.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("4_g3eks")
+texture_pressed = ExtResource("5_13sgg")
+texture_hover = ExtResource("6_i6lef")
+
 [node name="Stats" type="TextureButton" parent="." unique_id=560590597]
 anchors_preset = 2
 anchor_top = 1.0
@@ -66,6 +77,9 @@ centered = false
 [connection signal="button_down" from="Play" to="." method="buttonDown"]
 [connection signal="button_up" from="Play" to="." method="buttonUp"]
 [connection signal="pressed" from="Play" to="." method="switchMenu" binds= ["game"]]
+[connection signal="button_down" from="Settings" to="." method="buttonDown"]
+[connection signal="button_up" from="Settings" to="." method="buttonUp"]
+[connection signal="pressed" from="Settings" to="." method="switchMenu" binds= ["settings"]]
 [connection signal="button_down" from="Stats" to="." method="buttonDown"]
 [connection signal="button_up" from="Stats" to="." method="buttonUp"]
 [connection signal="pressed" from="Stats" to="." method="switchMenu" binds= ["stats"]]

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dx2vqdaxkqlr2"]
+
+[ext_resource type="Script" uid="uid://cbks1gvsihhes" path="res://scripts/settings/settings.gd" id="1_5p8wc"]
+
+[node name="Settings" type="Node2D" unique_id=1984166130]
+script = ExtResource("1_5p8wc")
+metadata/_custom_type_script = "uid://bq7uyknauoxpb"
