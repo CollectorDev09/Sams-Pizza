@@ -24,6 +24,8 @@
 [ext_resource type="Texture2D" uid="uid://dglhkxp6c0qxl" path="res://images/ui/pausebutton/hover.png" id="19_bhx41"]
 [ext_resource type="Texture2D" uid="uid://cuanvy0myux77" path="res://images/game/pausemenu/Paused.png" id="20_pl11u"]
 [ext_resource type="Script" uid="uid://dnai8rymcbqmo" path="res://scripts/game/PauseButton.gd" id="20_qnb83"]
+[ext_resource type="Script" uid="uid://c4nqw5x7d64cp" path="res://scripts/game/time.gd" id="22_bhx41"]
+[ext_resource type="Theme" uid="uid://d1ywgaggrqidy" path="res://styles/timeBar/bar.tres" id="22_pl11u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5newe"]
 atlas = ExtResource("9_qnb83")
@@ -240,6 +242,27 @@ texture_pressed = ExtResource("18_pl11u")
 texture_hover = ExtResource("19_bhx41")
 script = ExtResource("20_qnb83")
 
+[node name="Time" type="Control" parent="MainHUD" unique_id=1127759377]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("22_bhx41")
+
+[node name="TimeBar" type="ProgressBar" parent="MainHUD/Time" unique_id=2075014502]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 397.0
+offset_right = 608.0
+offset_bottom = 424.0
+theme = ExtResource("22_pl11u")
+fill_mode = 1
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="MainHUD/Time" unique_id=1793204504]
+wait_time = 5.0
+one_shot = true
+
 [node name="PauseHUD" type="CanvasLayer" parent="." unique_id=1029629612]
 visible = false
 
@@ -356,6 +379,7 @@ script = ExtResource("12_sgl2t")
 [connection signal="button_down" from="MainHUD/PauseButton" to="." method="buttonDown"]
 [connection signal="button_up" from="MainHUD/PauseButton" to="." method="buttonUp"]
 [connection signal="pressed" from="MainHUD/PauseButton" to="MainHUD/PauseButton" method="pressed"]
+[connection signal="timeout" from="MainHUD/Time/Timer" to="MainHUD/Time" method="timeComplete"]
 [connection signal="button_down" from="PauseHUD/GoBack" to="." method="buttonDown"]
 [connection signal="button_up" from="PauseHUD/GoBack" to="." method="buttonUp"]
 [connection signal="pressed" from="PauseHUD/GoBack" to="." method="gotoMenu"]

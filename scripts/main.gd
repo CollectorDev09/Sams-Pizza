@@ -6,6 +6,9 @@ class_name Main extends Node2D
 @onready var HUD:CanvasLayer = $MainHUD
 @onready var customersLeft:Label = $MainHUD/CustomersText
 
+signal orderCompleted
+signal gameCompleted
+
 var total = 0.00
 var points:int = 0
 var orderAccuracy:float
@@ -131,8 +134,10 @@ func finish() -> void:
 		
 	if (totalCustomers > 0):
 		newCustomer()
+		orderCompleted.emit()
 	else:
 		$StatsHUD.complete(points, totalOrders, orderAccuracy)
+		gameCompleted.emit()
 
 func gotoMenu():
 	if get_tree():
