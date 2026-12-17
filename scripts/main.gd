@@ -5,6 +5,7 @@ class_name Main extends Node2D
 @onready var totalText:Label = get_node("MainHUD/TotalText")
 @onready var HUD:CanvasLayer = $MainHUD
 @onready var customersLeft:Label = $MainHUD/CustomersText
+@onready var time: Control = $MainHUD/Time
 
 signal orderCompleted
 signal gameCompleted
@@ -50,6 +51,8 @@ func _ready() -> void:
 	cheesePizza.setName("Cheese Pizza")
 	pepperoniPizza.setName("Pepperoni Pizza")
 	soda.setName("Soda")
+	
+	time.connect("timeCompleted", orderFail)
 	
 	newCustomer()
 
@@ -132,6 +135,20 @@ func finish() -> void:
 	total = 0
 	totalText.text = "Total: $%.2f" % total
 		
+	if (totalCustomers > 0):
+		newCustomer()
+		orderCompleted.emit()
+	else:
+		$StatsHUD.complete(points, totalOrders, orderAccuracy)
+		gameCompleted.emit()
+
+func orderFail():
+	points -= 800 * currentCustomer.order.size()
+	totalCustomers -= 1
+	totalOrders += 1
+	customersLeft.text = "Customers Left: %d" % totalCustomers
+	orderAccuracy = Stats.getAccuracy(float(correctOrders), float(totalOrders))
+	
 	if (totalCustomers > 0):
 		newCustomer()
 		orderCompleted.emit()

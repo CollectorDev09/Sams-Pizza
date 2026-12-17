@@ -260,7 +260,7 @@ fill_mode = 1
 show_percentage = false
 
 [node name="Timer" type="Timer" parent="MainHUD/Time" unique_id=1793204504]
-wait_time = 5.0
+wait_time = 2.6839999999999997
 one_shot = true
 
 [node name="PauseHUD" type="CanvasLayer" parent="." unique_id=1029629612]
