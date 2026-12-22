@@ -1,4 +1,4 @@
-extends Node2D
+extends Menu2D
 @onready var scoreLabel: Label = $ScoreLabel
 @onready var accuracyLabel: Label = $AccuracyLabel
 @onready var orderslabel: Label = $OrdersLabel
@@ -15,14 +15,3 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
-
-
-## Button stuff
-func buttonDown() -> void:
-	SFX.playSound(SFX.press)
-
-func buttonUp() -> void:
-	SFX.playSound(SFX.release)
-
-func switchMenu(scene:String) -> void:
-	get_tree().change_scene_to_file("res://scenes/%s.tscn" % scene)

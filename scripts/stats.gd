@@ -27,7 +27,13 @@ func complete(points: int, totalOrders: int, _accuracy: float):
 	
 	print("Accuracy: %.2f%%" % _accuracy)
 	
-	if _accuracy <= 25:
+	if _accuracy <= -25:
+		bigText.text = "HOW THE FUCK DID YOU DO THAT"
+		bigText.add_theme_color_override("font_color", Color.RED)
+	elif _accuracy <= 15:
+		bigText.text = "Go fuck yourself and then go die"
+		bigText.add_theme_color_override("font_color", Color.RED)
+	elif _accuracy <= 25:
 		bigText.text = "You suck!"
 		bigText.add_theme_color_override("font_color", Color.RED)
 	elif _accuracy <= 70:

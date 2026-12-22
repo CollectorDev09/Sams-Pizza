@@ -11,8 +11,9 @@
 [ext_resource type="Script" uid="uid://cgn11vm1hdtqj" path="res://scripts/menu/versionText.gd" id="9_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://deqaxa8fs5lkq" path="res://images/titlescreen/pauseButton/hover.png" id="10_g6gyw"]
 
-[node name="Menu" type="Node2D" unique_id=1771713687]
+[node name="Menu" type="Node2D" unique_id=1919385598]
 script = ExtResource("1_ufwb2")
+metadata/_custom_type_script = "uid://bq7uyknauoxpb"
 
 [node name="BG" type="Sprite2D" parent="." unique_id=1523876080]
 texture = ExtResource("1_6cdou")

@@ -55,3 +55,8 @@ func onComplete():
 
 func timeComplete() -> void:
 	timeCompleted.emit()
+
+
+func pause() -> void:
+	timer.paused = not timer.paused
+	print(timer.paused)
