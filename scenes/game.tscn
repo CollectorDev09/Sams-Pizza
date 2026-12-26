@@ -203,6 +203,17 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 32
 text = "Customers:"
 
+[node name="PointsText" type="Label" parent="MainHUD" unique_id=1455896682]
+offset_left = 16.0
+offset_top = 56.0
+offset_right = 296.0
+offset_bottom = 101.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.61960787)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 32
+text = "Customers:"
+
 [node name="RequestText" type="Label" parent="MainHUD" unique_id=1802164072]
 visible = false
 offset_left = 240.0

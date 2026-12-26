@@ -3,12 +3,14 @@ class_name Main extends Node2D
 @onready var customerSprite:AnimatedSprite2D = $BG/Customer
 @onready var chatItem:AnimatedSprite2D = $BG/ChatItem
 @onready var totalText:Label = get_node("MainHUD/TotalText")
+@onready var pointsText: Label = $MainHUD/PointsText
 @onready var HUD:CanvasLayer = $MainHUD
 @onready var customersLeft:Label = $MainHUD/CustomersText
 @onready var time: Control = $MainHUD/Time
 
 signal orderCompleted
 signal gameCompleted
+signal scoreCalculated
 
 var isTimeout:bool = false
 
@@ -46,9 +48,11 @@ func _ready() -> void:
 	
 	# finishButton.connect("pressed", orderComplete)
 	# time.connect("timeCompleted", orderTimeout)
+	connect("scoreCalculated", continueGame)
 	
 	currentCustomer = Customer.new()
 	customersLeft.text = "Customers Left: %d" % totalCustomers
+	pointsText.text = "Points: %d" % points
 	
 	cheesePizza.setPrice(8)
 	pepperoniPizza.setPrice(8.50)
@@ -106,20 +110,6 @@ func removeItem() -> void:
 	
 	HUD.updateItemsText(itemArray)
 
-# points -= 800 * currentCustomer.order.size()
-# points += 400 * itemArray.size()
-# points -= 400 * itemArray.size()
-# itemArray.clear()
-# HUD.updateItemsText(itemArray)
-# total = 0
-# totalText.text = "Total: $%.2f" % total
-	#if (totalCustomers > 0):
-		#newCustomer()
-		#orderCompleted.emit()
-	#else:
-		#$StatsHUD.complete(points, totalOrders, orderAccuracy)
-		#gameCompleted.emit()
-
 func calculateSatisfaction(accuracy:float, timePercent:float, orderType:String):
 	var satisfaction:float = (timePercent * 0.4) + (accuracy * 0.6)
 	
@@ -131,11 +121,31 @@ func calculateSatisfaction(accuracy:float, timePercent:float, orderType:String):
 
 func calculateScore(satisfaction:float, orderType:String):
 	if (orderType == "Correct"):
-		points += (400 * itemArray.size()) + int(50 * satisfaction)
+		points += (100 * itemArray.size()) + int(satisfaction)
 	elif (orderType == "Incorrect"):
-		points -= (400 * itemArray.size()) - int(50 * satisfaction)
+		points -= (100 * itemArray.size()) - int(satisfaction)
 	elif (orderType == "Unfinished"):
-		points -= 625 * itemArray.size()
+		points -= 125 * itemArray.size()
+	
+	scoreCalculated.emit()
+
+func continueGame():
+	itemArray.clear()
+	HUD.updateItemsText(itemArray)
+	total = 0
+	totalText.text = "Total: $%.2f" % total
+	
+	totalOrders += 1
+	totalCustomers -= 1
+	customersLeft.text = "Customers Left: %d" % totalCustomers
+	pointsText.text = "Points: %d" % points
+	
+	if (totalCustomers > 0):
+		newCustomer()
+		orderCompleted.emit()
+	else:
+		$StatsHUD.complete(points, totalOrders, orderAccuracy)
+		gameCompleted.emit()
 
 func gotoMenu():
 	if get_tree():

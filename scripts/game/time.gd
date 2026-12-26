@@ -1,7 +1,7 @@
 extends Control
 @onready var timeBar: ProgressBar = $TimeBar
 @onready var timer: Timer = $Timer
-@onready var mainNode = $"../.."
+@onready var mainNode: Main = $"../.."
 
 var time:float
 var waitTime:float
@@ -39,9 +39,9 @@ func _process(_delta: float) -> void:
 	remaining = 100 - barPercent
 
 func onComplete():
+	print("Restarting Timer")
 	timer.wait_time = 4
 	
-	print(timer.wait_time)
 	timer.start()
 
 func timeComplete() -> void:
