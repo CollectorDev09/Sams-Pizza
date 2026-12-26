@@ -11,9 +11,6 @@ If you wait to long to take an order, the customer will storm out of the buildin
 
 If three customers walk out because you took to long, it's game over.
 
-### The Music
-In this update, music will play as you're taking orders! New sound effects are here too.
-
 ### The Animation
 Yep! After so long, these characters are ALIVE!!
 
@@ -32,3 +29,6 @@ The cook is pretty self explanatory, you'll be given a some orders that you have
 
 ### BRING OUT THOSE PIZZAS!!!
 Now you gotta serve the people their food! They didn't give you money for nothing!
+
+### The Music
+In this update, music will play as you're taking orders! New sound effects are here too.

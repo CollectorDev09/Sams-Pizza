@@ -55,6 +55,7 @@ func onComplete():
 
 func timeComplete() -> void:
 	timeCompleted.emit()
+	timer.start()
 
 
 func pause() -> void:

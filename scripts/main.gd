@@ -10,6 +10,8 @@ class_name Main extends Node2D
 signal orderCompleted
 signal gameCompleted
 
+var isTimeout:bool = false
+
 var total = 0.00
 var points:int = 0
 var orderAccuracy:float
@@ -34,12 +36,16 @@ var totalCustomers:int = random.randf_range(5, 20)
 var totalOrders = 0
 var correctOrders = 0
 
+@onready var finishButton: Button = $MainHUD/FinishButton
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Stats.getAccuracy(float(correctOrders), float(totalOrders))
-	print(cheesePizza.name)
 	SaveLoad._load()
 	points = 0
+	
+	finishButton.connect("pressed", orderComplete)
+	time.connect("timeCompleted", orderTimeout)
 	
 	currentCustomer = Customer.new()
 	customersLeft.text = "Customers Left: %d" % totalCustomers
@@ -51,8 +57,6 @@ func _ready() -> void:
 	cheesePizza.setName("Cheese Pizza")
 	pepperoniPizza.setName("Pepperoni Pizza")
 	soda.setName("Soda")
-	
-	time.connect("timeCompleted", orderFail)
 	
 	newCustomer()
 
@@ -102,27 +106,32 @@ func removeItem() -> void:
 	
 	HUD.updateItemsText(itemArray)
 
-func finish() -> void:
-	if (itemArray.size() == 0):
-		print("WHY ARE THERE NO ITEMS. TRY AGAIN")
-		return
-	
-	var arraysAreSame:bool = true
-	
-	for item in currentCustomer.order:
-		if !itemArray.has(item) and arraysAreSame:
-			arraysAreSame = false
-	
-	if not itemArray.size() == currentCustomer.order.size():
-		arraysAreSame = false
-	
-	if (arraysAreSame):
-		correctOrders += 1
-		points += 400 * itemArray.size()
-		print("You got it right")
+
+func finishOrder(isTimeout:bool) -> void:
+	if isTimeout:
+		points -= 800 * currentCustomer.order.size()
+		print("Timeout")
 	else:
-		points -= 400 * itemArray.size()
-		print("You got it wrong")
+		if (itemArray.size() == 0):
+			print("WHY ARE THERE NO ITEMS. TRY AGAIN")
+			return
+		
+		var arraysAreSame:bool = true
+		
+		for item in currentCustomer.order:
+			if !itemArray.has(item) and arraysAreSame:
+				arraysAreSame = false
+		
+		if not itemArray.size() == currentCustomer.order.size():
+			arraysAreSame = false
+		
+		if (arraysAreSame):
+			correctOrders += 1
+			points += 400 * itemArray.size()
+			print("You got it right")
+		else:
+			points -= 400 * itemArray.size()
+			print("You got it wrong")
 	
 	totalOrders += 1
 	orderAccuracy = Stats.getAccuracy(float(correctOrders), float(totalOrders))
@@ -142,19 +151,13 @@ func finish() -> void:
 		$StatsHUD.complete(points, totalOrders, orderAccuracy)
 		gameCompleted.emit()
 
-func orderFail():
-	points -= 800 * currentCustomer.order.size()
-	totalCustomers -= 1
-	totalOrders += 1
-	customersLeft.text = "Customers Left: %d" % totalCustomers
-	orderAccuracy = Stats.getAccuracy(float(correctOrders), float(totalOrders))
-	
-	if (totalCustomers > 0):
-		newCustomer()
-		orderCompleted.emit()
-	else:
-		$StatsHUD.complete(points, totalOrders, orderAccuracy)
-		gameCompleted.emit()
+func orderTimeout():
+	# points -= 800 * currentCustomer.order.size()
+	finishOrder(true)
+
+func orderComplete():
+	# points -= 800 * currentCustomer.order.size()
+	finishOrder(false)
 
 func gotoMenu():
 	if get_tree():

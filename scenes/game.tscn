@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://dnai8rymcbqmo" path="res://scripts/game/PauseButton.gd" id="20_qnb83"]
 [ext_resource type="Script" uid="uid://c4nqw5x7d64cp" path="res://scripts/game/time.gd" id="22_bhx41"]
 [ext_resource type="Theme" uid="uid://d1ywgaggrqidy" path="res://styles/timeBar/bar.tres" id="22_pl11u"]
+[ext_resource type="Script" uid="uid://btvc712lm5y15" path="res://scripts/game/orderManager.gd" id="24_qnb83"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5newe"]
 atlas = ExtResource("9_qnb83")
@@ -263,6 +264,13 @@ show_percentage = false
 wait_time = 2.6839999999999997
 one_shot = true
 
+[node name="OrderManager" type="Control" parent="MainHUD" unique_id=916893759]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("24_qnb83")
+
 [node name="PauseHUD" type="CanvasLayer" parent="." unique_id=1029629612]
 visible = false
 
@@ -375,7 +383,6 @@ script = ExtResource("12_sgl2t")
 [connection signal="pressed" from="MainHUD/RemoveButton" to="." method="removeItem"]
 [connection signal="button_down" from="MainHUD/FinishButton" to="." method="buttonDown"]
 [connection signal="button_up" from="MainHUD/FinishButton" to="." method="buttonUp"]
-[connection signal="pressed" from="MainHUD/FinishButton" to="." method="finish"]
 [connection signal="button_down" from="MainHUD/PauseButton" to="." method="buttonDown"]
 [connection signal="button_up" from="MainHUD/PauseButton" to="." method="buttonUp"]
 [connection signal="pressed" from="MainHUD/PauseButton" to="MainHUD/PauseButton" method="pressed"]
