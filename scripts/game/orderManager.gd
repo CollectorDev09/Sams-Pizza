@@ -1,4 +1,5 @@
-extends Control
+extends Node
+@onready var gameStats: GameStats = $"../StatsHUD"
 
 @onready var main: Main = $".."
 @onready var time: Control = $"../MainHUD/Time"
@@ -16,29 +17,40 @@ func readyToProcess():
 	currentItems = main.itemArray
 	
 	customerOrder = main.currentCustomer.order
-	processOrder(time.remaining)
+	processOrder((time.time/time.waitTime) * 100)
 
 func processOrder(timeLeft:float, order:Array[BaseItem] = customerOrder, items:Array[BaseItem] = currentItems):
 	print("Processing Order\n")
 	
-	if timeLeft == 0: 
-		print("Order Type: Unfinished")
-		return
+	var orderType:String = ""
 	
-	if (currentItems.size() == 0):
+	if (currentItems.size() == 0 and not timeLeft == 0):
 		print("No Items to Process")
 		return
 	
 	var arraysAreSame:bool = true
-		
+	var correct:float = 0
+	
 	for item in order:
 		if !items.has(item) and arraysAreSame:
 			arraysAreSame = false
+		else:
+			correct += 1
 		
 	if not items.size() == order.size():
 		arraysAreSame = false
-		
-	if (arraysAreSame):
+	
+	var total = float(items.size())
+	var _accuracy = gameStats.getAccuracy(correct, total)
+	
+	if timeLeft == 0: 
+		print("Order Type: Unfinished")
+		orderType = "Unfinished"
+	elif (arraysAreSame):
 		print("Order Type: Correct")
+		orderType = "Correct"
 	else:
 		print("Order Type: Incorrect")
+		orderType = "Incorrect"
+	
+	main.calculateSatisfaction(_accuracy, timeLeft, orderType)

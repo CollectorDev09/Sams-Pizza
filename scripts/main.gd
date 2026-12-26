@@ -32,7 +32,7 @@ var randomNum
 var currentCustomer:Customer
 
 @warning_ignore("narrowing_conversion")
-var totalCustomers:int = random.randf_range(5, 20)
+var totalCustomers:int = random.randf_range(14, 20)
 var totalOrders = 0
 var correctOrders = 0
 
@@ -44,8 +44,8 @@ func _ready() -> void:
 	SaveLoad._load()
 	points = 0
 	
-	finishButton.connect("pressed", orderComplete)
-	time.connect("timeCompleted", orderTimeout)
+	# finishButton.connect("pressed", orderComplete)
+	# time.connect("timeCompleted", orderTimeout)
 	
 	currentCustomer = Customer.new()
 	customersLeft.text = "Customers Left: %d" % totalCustomers
@@ -106,58 +106,36 @@ func removeItem() -> void:
 	
 	HUD.updateItemsText(itemArray)
 
+# points -= 800 * currentCustomer.order.size()
+# points += 400 * itemArray.size()
+# points -= 400 * itemArray.size()
+# itemArray.clear()
+# HUD.updateItemsText(itemArray)
+# total = 0
+# totalText.text = "Total: $%.2f" % total
+	#if (totalCustomers > 0):
+		#newCustomer()
+		#orderCompleted.emit()
+	#else:
+		#$StatsHUD.complete(points, totalOrders, orderAccuracy)
+		#gameCompleted.emit()
 
-func finishOrder(_isTimeout:bool) -> void:
-	if _isTimeout:
-		points -= 800 * currentCustomer.order.size()
-		print("Timeout")
-	else:
-		if (itemArray.size() == 0):
-			print("WHY ARE THERE NO ITEMS. TRY AGAIN")
-			return
-		
-		var arraysAreSame:bool = true
-		
-		for item in currentCustomer.order:
-			if !itemArray.has(item) and arraysAreSame:
-				arraysAreSame = false
-		
-		if not itemArray.size() == currentCustomer.order.size():
-			arraysAreSame = false
-		
-		if (arraysAreSame):
-			correctOrders += 1
-			points += 400 * itemArray.size()
-			print("You got it right")
-		else:
-			points -= 400 * itemArray.size()
-			print("You got it wrong")
+func calculateSatisfaction(accuracy:float, timePercent:float, orderType:String):
+	var satisfaction:float = (timePercent * 0.4) + (accuracy * 0.6)
 	
-	totalOrders += 1
-	orderAccuracy = Stats.getAccuracy(float(correctOrders), float(totalOrders))
+	print(accuracy)
+	print(timePercent)
+	print(satisfaction)
 	
-	totalCustomers -= 1
-	customersLeft.text = "Customers Left: %d" % totalCustomers
-	
-	itemArray.clear()
-	HUD.updateItemsText(itemArray)
-	total = 0
-	totalText.text = "Total: $%.2f" % total
-		
-	if (totalCustomers > 0):
-		newCustomer()
-		orderCompleted.emit()
-	else:
-		$StatsHUD.complete(points, totalOrders, orderAccuracy)
-		gameCompleted.emit()
+	calculateScore(satisfaction, orderType)
 
-func orderTimeout():
-	# points -= 800 * currentCustomer.order.size()
-	finishOrder(true)
-
-func orderComplete():
-	# points -= 800 * currentCustomer.order.size()
-	finishOrder(false)
+func calculateScore(satisfaction:float, orderType:String):
+	if (orderType == "Correct"):
+		points += (400 * itemArray.size()) + int(50 * satisfaction)
+	elif (orderType == "Incorrect"):
+		points -= (400 * itemArray.size()) - int(50 * satisfaction)
+	elif (orderType == "Unfinished"):
+		points -= 625 * itemArray.size()
 
 func gotoMenu():
 	if get_tree():

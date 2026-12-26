@@ -1,3 +1,4 @@
+class_name GameStats
 extends CanvasLayer
 
 @onready var accuracy:float;

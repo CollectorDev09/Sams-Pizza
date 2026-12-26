@@ -39,20 +39,7 @@ func _process(_delta: float) -> void:
 	remaining = 100 - barPercent
 
 func onComplete():
-	if mainNode.totalOrders > 8:
-		timer.wait_time = 1.823
-	if mainNode.totalOrders > 6:
-		timer.wait_time = 2.202
-	if mainNode.totalOrders > 5:
-		timer.wait_time = 2.425
-	elif mainNode.totalOrders > 3:
-		timer.wait_time = 2.684
-	elif mainNode.totalOrders > 2:
-		timer.wait_time = 3.15
-	elif mainNode.totalOrders > 1:
-		timer.wait_time = 3.725
-	else:
-		timer.wait_time = 4
+	timer.wait_time = 4
 	
 	print(timer.wait_time)
 	timer.start()

@@ -107,11 +107,7 @@ func _pressed() -> void:
 [node name="Game" type="Node2D" unique_id=1615080614]
 script = ExtResource("1_264po")
 
-[node name="OrderManager" type="Control" parent="." unique_id=916893759]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="OrderManager" type="Node" parent="." unique_id=1414744517]
 script = ExtResource("24_qnb83")
 
 [node name="BG" type="CanvasLayer" parent="." unique_id=1652939463]
@@ -396,8 +392,8 @@ script = ExtResource("12_sgl2t")
 [connection signal="pressed" from="PauseHUD/Resume" to="MainHUD/PauseButton" method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseHUD/Resume" to="MainHUD/Time" method="pause"]
 [connection signal="button_down" from="StatsHUD/MainMenuButton" to="." method="buttonDown"]
-[connection signal="button_up" from="StatsHUD/MainMenuButton" to="." method="gotoMenu"]
 [connection signal="button_up" from="StatsHUD/MainMenuButton" to="." method="buttonUp"]
+[connection signal="button_up" from="StatsHUD/MainMenuButton" to="." method="gotoMenu"]
 [connection signal="button_down" from="StatsHUD/PlayAgainButton" to="." method="buttonDown"]
 [connection signal="button_up" from="StatsHUD/PlayAgainButton" to="." method="buttonUp"]
 [connection signal="pressed" from="StatsHUD/PlayAgainButton" to="StatsHUD/PlayAgainButton" method="_pressed"]
