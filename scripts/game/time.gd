@@ -7,6 +7,8 @@ var time:float
 var waitTime:float
 var barPercent:float
 
+var remaining:float
+
 var isGameComplete:bool = false
 
 signal timeCompleted
@@ -33,6 +35,8 @@ func _process(_delta: float) -> void:
 	time = snapped(timer.time_left, 0.01)
 	barPercent = 100 - ((time/waitTime) * 100)
 	timeBar.value = barPercent
+	
+	remaining = 100 - barPercent
 
 func onComplete():
 	if mainNode.totalOrders > 8:

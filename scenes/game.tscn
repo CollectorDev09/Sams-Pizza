@@ -107,6 +107,13 @@ func _pressed() -> void:
 [node name="Game" type="Node2D" unique_id=1615080614]
 script = ExtResource("1_264po")
 
+[node name="OrderManager" type="Control" parent="." unique_id=916893759]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("24_qnb83")
+
 [node name="BG" type="CanvasLayer" parent="." unique_id=1652939463]
 layer = -1
 script = ExtResource("2_e1j6l")
@@ -263,13 +270,6 @@ show_percentage = false
 [node name="Timer" type="Timer" parent="MainHUD/Time" unique_id=1793204504]
 wait_time = 2.6839999999999997
 one_shot = true
-
-[node name="OrderManager" type="Control" parent="MainHUD" unique_id=916893759]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("24_qnb83")
 
 [node name="PauseHUD" type="CanvasLayer" parent="." unique_id=1029629612]
 visible = false

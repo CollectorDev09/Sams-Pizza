@@ -107,8 +107,8 @@ func removeItem() -> void:
 	HUD.updateItemsText(itemArray)
 
 
-func finishOrder(isTimeout:bool) -> void:
-	if isTimeout:
+func finishOrder(_isTimeout:bool) -> void:
+	if _isTimeout:
 		points -= 800 * currentCustomer.order.size()
 		print("Timeout")
 	else:
