@@ -120,12 +120,14 @@ func calculateSatisfaction(accuracy:float, timePercent:float, orderType:String):
 	calculateScore(satisfaction, orderType)
 
 func calculateScore(satisfaction:float, orderType:String):
-	if (orderType == "Correct"):
-		points += (100 * itemArray.size()) + int(satisfaction)
-	elif (orderType == "Incorrect"):
-		points -= (100 * itemArray.size()) - int(satisfaction)
-	elif (orderType == "Unfinished"):
-		points -= 125 * itemArray.size()
+	match orderType:
+		"Correct":
+			points += (100 * currentCustomer.order.size()) + int(satisfaction)
+			correctOrders += 1
+		"Incorrect":
+			points -= (100 * currentCustomer.order.size()) - int(satisfaction)
+		"Unfinished":
+			points -= 125 * currentCustomer.order.size()
 	
 	scoreCalculated.emit()
 
@@ -139,6 +141,8 @@ func continueGame():
 	totalCustomers -= 1
 	customersLeft.text = "Customers Left: %d" % totalCustomers
 	pointsText.text = "Points: %d" % points
+	
+	orderAccuracy = Stats.getAccuracy(float(correctOrders), float(totalOrders))
 	
 	if (totalCustomers > 0):
 		newCustomer()

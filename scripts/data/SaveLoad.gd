@@ -1,6 +1,6 @@
 extends Node
 
-const save_location = "user://SaveData.tres"
+const save_location = "user://SamsPizza1200.tres"
 
 var SaveFileData: SaveDataResource = SaveDataResource.new()
 
