@@ -40,7 +40,7 @@ var correctOrders = 0
 
 @onready var finishButton: Button = $MainHUD/FinishButton
 
-# Called when the node enters the scene tree for the first time.
+# Intializer functions
 func _ready() -> void:
 	Stats.getAccuracy(float(correctOrders), float(totalOrders))
 	SaveLoad._load()
@@ -77,39 +77,7 @@ func newCustomer():
 	
 	print("\n")
 
-func round_to_dec(num,digit):
-	return round(num * pow(10.0, digit)) / pow(10.0, digit)
-
-func addItem(itemName:String):
-	if (itemArray.size() == 3): return
-	
-	var daItem: BaseItem
-	daItem = get(itemName)
-	itemArray.append(daItem)
-	
-	total += daItem.itemPrice
-	totalText.text = "Total: $%.2f" % total
-	
-	HUD.updateItemsText(itemArray)
-
-func clearItems():
-	itemArray.clear()
-	total = 0
-	totalText.text = "Total: $%.2f" % total
-	
-	HUD.updateItemsText(itemArray)
-
-func removeItem() -> void:
-	if itemArray.size() == 0:
-		print("Too Small")
-		return
-	
-	total -= itemArray.back().itemPrice
-	totalText.text = "Total: $%.2f" % total
-	itemArray.pop_back()
-	
-	HUD.updateItemsText(itemArray)
-
+# Scoring Functions
 func calculateSatisfaction(accuracy:float, timePercent:float, orderType:String):
 	var satisfaction:float = (timePercent * 0.4) + (accuracy * 0.6)
 	
@@ -150,6 +118,41 @@ func continueGame():
 	else:
 		$StatsHUD.complete(points, totalOrders, orderAccuracy)
 		gameCompleted.emit()
+
+# Order Functions
+func addItem(itemName:String):
+	if (itemArray.size() == 3): return
+	
+	var daItem: BaseItem
+	daItem = get(itemName)
+	itemArray.append(daItem)
+	
+	total += daItem.itemPrice
+	totalText.text = "Total: $%.2f" % total
+	
+	HUD.updateItemsText(itemArray)
+
+func clearItems():
+	itemArray.clear()
+	total = 0
+	totalText.text = "Total: $%.2f" % total
+	
+	HUD.updateItemsText(itemArray)
+
+func removeItem() -> void:
+	if itemArray.size() == 0:
+		print("Too Small")
+		return
+	
+	total -= itemArray.back().itemPrice
+	totalText.text = "Total: $%.2f" % total
+	itemArray.pop_back()
+	
+	HUD.updateItemsText(itemArray)
+
+# Misc Functions
+func round_to_dec(num,digit):
+	return round(num * pow(10.0, digit)) / pow(10.0, digit)
 
 func gotoMenu():
 	if get_tree():
